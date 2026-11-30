@@ -1,0 +1,35 @@
+# Systemd service for Antdroid Edge Survival Layer on Raspberry Pi 5 (Ubuntu Server 24.04 + ROS 2 Jazzy)
+# Install to: /etc/systemd/system/antdroid-edge.service
+# Enable with: sudo systemctl daemon-reload && sudo systemctl enable --now antdroid-edge.service
+
+[Unit]
+Description=Antdroid Hexapod 500Hz Edge Survival Layer (ROS 2 Jazzy)
+After=network-online.target bluetooth.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ubuntu
+Group=ubuntu
+SupplementaryGroups=i2c gpio input realtime
+
+# Isolate the 500 Hz control loop onto Cortex-A76 cores 2 and 3;
+# leave cores 0 and 1 for Wi-Fi DDS networking and Kinect USB 2.0 isochronous transfers
+CPUAffinity=2 3
+
+# Real-time scheduling permissions (SCHED_FIFO priority 80 + mlockall)
+LimitRTPRIO=98
+LimitMEMLOCK=infinity
+AmbientCapabilities=CAP_SYS_NICE CAP_IPC_LOCK
+CapabilityBoundingSet=CAP_SYS_NICE CAP_IPC_LOCK
+
+Environment="ROS_DOMAIN_ID=0"
+Environment="RMW_IMPLEMENTATION=rmw_fastrtps_cpp"
+ExecStart=/bin/bash -lc "source /opt/ros/jazzy/setup.bash && source /home/ubuntu/Neuro_symbolic_meta_learning_AI/install/setup.bash && exec ros2 launch antdroid_bringup edge.launch.py use_mock_hardware:=false enable_hardware_imu:=true enable_rt_scheduling:=true"
+
+Restart=on-failure
+RestartSec=2
+TimeoutStopSec=5
+
+[Install]
+WantedBy=multi-user.target

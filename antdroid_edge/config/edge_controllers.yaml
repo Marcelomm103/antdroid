@@ -1,0 +1,24 @@
+# Antdroid Edge Controller & Hardware Interface Configuration (Milestone E4)
+controller_manager:
+  ros__parameters:
+    update_rate: 500  # 500 Hz deterministic reflex & IK loop
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+    gait_controller:
+      type: antdroid_edge/GaitController
+
+antdroid_edge_node:
+  ros__parameters:
+    use_mock_hardware: false
+    i2c_device: "/dev/i2c-1"
+    imu_i2c_device: "/dev/i2c-3"
+    control_rate_hz: 500.0
+    pwm_update_rate_hz: 50.0
+    telemetry_rate_hz: 50.0
+    nominal_battery_voltage_v: 11.1
+    max_safe_tilt_deg: 30.0
+    default_valid_for_s: 0.500
+    failsafe_crouch_height_m: 0.080
+    kinect_stationary_interlock: true

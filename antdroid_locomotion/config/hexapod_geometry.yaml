@@ -1,0 +1,76 @@
+# Antdroid Hexapod Geometry & Locomotion Configuration
+# Single source of truth derived from:
+#   - lib/antdroid/antdroid_antfirm/firmware/Configuration.h
+#   - doc/antdroid_hardware_roadmap_v1.0.md (§4.5, §5.2)
+#   - lib/antdroid-hardware/antdroid_models/v1.2/urdf_model
+#
+# Coordinate frame convention (REP-103 / Configuration.h):
+#   +X: forward, +Y: left, +Z: up
+#   Units: SI (meters, radians, seconds)
+
+# Link lengths [m]
+coxa_length_m: 0.054
+femur_length_m: 0.070
+tibia_length_m: 0.155
+cad_tibia_tip_length_m: 0.1663004
+
+# Body coxa mount offsets from body center [m]
+coxa_offset_x_m: 0.078
+coxa_offset_y_corners_m: 0.055
+coxa_offset_y_middle_m: 0.078
+
+# Coxa mount yaw angles relative to +X axis [rad]
+# Order: [LF (0), RF (1), LM (2), RM (3), LR (4), RR (5)]
+mount_yaw_lf_rad: 0.7853981633974483     # +45.0 deg
+mount_yaw_rf_rad: -0.7853981633974483    # -45.0 deg
+mount_yaw_lm_rad: 1.5707963267948966     # +90.0 deg
+mount_yaw_rm_rad: -1.5707963267948966    # -90.0 deg
+mount_yaw_lr_rad: 2.356194490192345      # +135.0 deg
+mount_yaw_rr_rad: -2.356194490192345     # -135.0 deg
+
+# Mechanical joint limits in nominal URDF/kinematic convention [rad]
+coxa_min_rad: -0.7853981633974483        # -45.0 deg
+coxa_max_rad: 0.7853981633974483         # +45.0 deg
+femur_min_rad: -1.7453292519943295       # -100.0 deg
+femur_max_rad: 0.17453292519943295       # +10.0 deg
+tibia_min_rad: -1.4835298641951802       # -85.0 deg
+tibia_max_rad: 1.4835298641951802        # +85.0 deg
+
+# Active stance profile ("standard", "heavy_kinect", "low_crouch", "high_clearance")
+active_stance_profile: "standard"
+
+# Stance profiles
+#   foot_distance_m: radial distance from coxa axis to foot tip in XY plane [m]
+#   body_height_m: positive torso height above support plane (foot Z = -body_height_m) [m]
+#   step_clearance_m: swing phase vertical foot lift (Gap) [m]
+stance_standard_foot_distance_m: 0.120
+stance_standard_body_height_m: 0.110
+stance_standard_step_clearance_m: 0.030
+
+stance_heavy_kinect_foot_distance_m: 0.100
+stance_heavy_kinect_body_height_m: 0.110
+stance_heavy_kinect_step_clearance_m: 0.030
+
+stance_low_crouch_foot_distance_m: 0.150
+stance_low_crouch_body_height_m: 0.080
+stance_low_crouch_step_clearance_m: 0.020
+
+stance_high_clearance_foot_distance_m: 0.120
+stance_high_clearance_body_height_m: 0.150
+stance_high_clearance_step_clearance_m: 0.035
+
+# Servo speed and control loop parameters
+max_joint_velocity_rad_s: 6.457718232379019   # 370.0 deg/s (MaxRealSpeed)
+urdf_joint_velocity_rad_s: 6.161012259539983  # 353.0 deg/s (@ 4.8V)
+balance_speed_proportion: 0.85
+default_speed_ratio: 0.7058823529411765       # 180 / 255 (DefaultSpeed)
+
+# IMU mounting orientation relative to base_link [rad]
+imu_mount_roll_rad: 0.0
+imu_mount_pitch_rad: 0.0
+imu_mount_yaw_rad: 0.0
+
+# Edge survival & loop frequencies
+max_safe_tilt_rad: 0.5235987755982988         # 30.0 deg
+control_loop_frequency_hz: 500.0
+pwm_update_frequency_hz: 50.0

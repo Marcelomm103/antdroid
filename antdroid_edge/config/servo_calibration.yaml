@@ -1,0 +1,167 @@
+# Antdroid 18-DOF PCA9685 Servo Channel Map & Pulse Calibration
+# Replaces legacy Arduino Mega EEPROM calibration (firmware/calibration.cpp).
+#
+# Hardware topology (doc/antdroid_hardware_roadmap_v1.0.md DR-2 & doc/edge_PI_software_roadmap_v1.1.md §4.2):
+#   - Bus: /dev/i2c-1 @ 400 kHz
+#   - Bank A (0x40 = 64): Left legs  L1 (LF: ch 0,1,2), L2 (LM: ch 3,4,5), L3 (LR: ch 6,7,8)
+#   - Bank B (0x41 = 65): Right legs R1 (RF: ch 0,1,2), R2 (RM: ch 3,4,5), R3 (RR: ch 6,7,8)
+#
+# Pulse formula (matches ServoEx [544..2400 us] & Leg::CalculateCalibrationPosition):
+#   servo_deg = neutral_servo_deg + direction_sign * rad_to_deg(urdf_angle_rad + trim_offset_rad)
+#   pulse_us  = min_pulse_us + (servo_deg / 180.0) * (max_pulse_us - min_pulse_us)
+
+i2c_device: "/dev/i2c-1"
+pwm_frequency_hz: 50.0
+oscillator_clock_hz: 25000000.0
+left_board_address: 64    # 0x40
+right_board_address: 65   # 0x41
+
+# Leg 0: Left Front (LF) - Board 0x40, Channels 0..2
+lf_coxa_joint_board: 64
+lf_coxa_joint_channel: 0
+lf_coxa_joint_neutral_deg: 90.0
+lf_coxa_joint_direction: -1
+lf_coxa_joint_min_us: 544.0
+lf_coxa_joint_max_us: 2400.0
+lf_coxa_joint_trim_rad: 0.0
+
+lf_femur_joint_board: 64
+lf_femur_joint_channel: 1
+lf_femur_joint_neutral_deg: 135.0
+lf_femur_joint_direction: 1
+lf_femur_joint_min_us: 544.0
+lf_femur_joint_max_us: 2400.0
+lf_femur_joint_trim_rad: 0.0
+
+lf_tibia_joint_board: 64
+lf_tibia_joint_channel: 2
+lf_tibia_joint_neutral_deg: 90.0
+lf_tibia_joint_direction: 1
+lf_tibia_joint_min_us: 544.0
+lf_tibia_joint_max_us: 2400.0
+lf_tibia_joint_trim_rad: 0.0
+
+# Leg 1: Right Front (RF) - Board 0x41, Channels 0..2
+rf_coxa_joint_board: 65
+rf_coxa_joint_channel: 0
+rf_coxa_joint_neutral_deg: 90.0
+rf_coxa_joint_direction: -1
+rf_coxa_joint_min_us: 544.0
+rf_coxa_joint_max_us: 2400.0
+rf_coxa_joint_trim_rad: 0.0
+
+rf_femur_joint_board: 65
+rf_femur_joint_channel: 1
+rf_femur_joint_neutral_deg: 45.0
+rf_femur_joint_direction: -1
+rf_femur_joint_min_us: 544.0
+rf_femur_joint_max_us: 2400.0
+rf_femur_joint_trim_rad: 0.0
+
+rf_tibia_joint_board: 65
+rf_tibia_joint_channel: 2
+rf_tibia_joint_neutral_deg: 90.0
+rf_tibia_joint_direction: -1
+rf_tibia_joint_min_us: 544.0
+rf_tibia_joint_max_us: 2400.0
+rf_tibia_joint_trim_rad: 0.0
+
+# Leg 2: Left Middle (LM) - Board 0x40, Channels 3..5
+lm_coxa_joint_board: 64
+lm_coxa_joint_channel: 3
+lm_coxa_joint_neutral_deg: 90.0
+lm_coxa_joint_direction: -1
+lm_coxa_joint_min_us: 544.0
+lm_coxa_joint_max_us: 2400.0
+lm_coxa_joint_trim_rad: 0.0
+
+lm_femur_joint_board: 64
+lm_femur_joint_channel: 4
+lm_femur_joint_neutral_deg: 135.0
+lm_femur_joint_direction: 1
+lm_femur_joint_min_us: 544.0
+lm_femur_joint_max_us: 2400.0
+lm_femur_joint_trim_rad: 0.0
+
+lm_tibia_joint_board: 64
+lm_tibia_joint_channel: 5
+lm_tibia_joint_neutral_deg: 90.0
+lm_tibia_joint_direction: 1
+lm_tibia_joint_min_us: 544.0
+lm_tibia_joint_max_us: 2400.0
+lm_tibia_joint_trim_rad: 0.0
+
+# Leg 3: Right Middle (RM) - Board 0x41, Channels 3..5
+rm_coxa_joint_board: 65
+rm_coxa_joint_channel: 3
+rm_coxa_joint_neutral_deg: 90.0
+rm_coxa_joint_direction: -1
+rm_coxa_joint_min_us: 544.0
+rm_coxa_joint_max_us: 2400.0
+rm_coxa_joint_trim_rad: 0.0
+
+rm_femur_joint_board: 65
+rm_femur_joint_channel: 4
+rm_femur_joint_neutral_deg: 45.0
+rm_femur_joint_direction: -1
+rm_femur_joint_min_us: 544.0
+rm_femur_joint_max_us: 2400.0
+rm_femur_joint_trim_rad: 0.0
+
+rm_tibia_joint_board: 65
+rm_tibia_joint_channel: 5
+rm_tibia_joint_neutral_deg: 90.0
+rm_tibia_joint_direction: -1
+rm_tibia_joint_min_us: 544.0
+rm_tibia_joint_max_us: 2400.0
+rm_tibia_joint_trim_rad: 0.0
+
+# Leg 4: Left Rear (LR) - Board 0x40, Channels 6..8
+lr_coxa_joint_board: 64
+lr_coxa_joint_channel: 6
+lr_coxa_joint_neutral_deg: 90.0
+lr_coxa_joint_direction: -1
+lr_coxa_joint_min_us: 544.0
+lr_coxa_joint_max_us: 2400.0
+lr_coxa_joint_trim_rad: 0.0
+
+lr_femur_joint_board: 64
+lr_femur_joint_channel: 7
+lr_femur_joint_neutral_deg: 135.0
+lr_femur_joint_direction: 1
+lr_femur_joint_min_us: 544.0
+lr_femur_joint_max_us: 2400.0
+lr_femur_joint_trim_rad: 0.0
+
+lr_tibia_joint_board: 64
+lr_tibia_joint_channel: 8
+lr_tibia_joint_neutral_deg: 90.0
+lr_tibia_joint_direction: 1
+lr_tibia_joint_min_us: 544.0
+lr_tibia_joint_max_us: 2400.0
+lr_tibia_joint_trim_rad: 0.0
+
+# Leg 5: Right Rear (RR) - Board 0x41, Channels 6..8
+rr_coxa_joint_board: 65
+rr_coxa_joint_channel: 6
+rr_coxa_joint_neutral_deg: 90.0
+rr_coxa_joint_direction: -1
+rr_coxa_joint_min_us: 544.0
+rr_coxa_joint_max_us: 2400.0
+rr_coxa_joint_trim_rad: 0.0
+
+rr_femur_joint_board: 65
+rr_femur_joint_channel: 7
+rr_femur_joint_neutral_deg: 45.0
+rr_femur_joint_direction: -1
+rr_femur_joint_min_us: 544.0
+rr_femur_joint_max_us: 2400.0
+rr_femur_joint_trim_rad: 0.0
+
+rr_tibia_joint_board: 65
+rr_tibia_joint_channel: 8
+rr_tibia_joint_neutral_deg: 90.0
+rr_tibia_joint_direction: -1
+rr_tibia_joint_min_us: 544.0
+rr_tibia_joint_max_us: 2400.0
+rr_tibia_joint_trim_rad: 0.0

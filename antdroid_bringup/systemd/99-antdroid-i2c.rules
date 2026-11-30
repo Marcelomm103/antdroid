@@ -1,0 +1,12 @@
+# udev rules for Antdroid Edge on Raspberry Pi 5 (Ubuntu Server 24.04 LTS)
+# Install to: /etc/udev/rules.d/99-antdroid-i2c.rules
+# Reload with: sudo udevadm control --reload-rules && sudo udevadm trigger
+
+# I2C buses: /dev/i2c-1 (2x PCA9685 servo boards) and /dev/i2c-3 (MPU6050 IMU)
+KERNEL=="i2c-[0-9]*", GROUP="i2c", MODE="0660"
+
+# Raspberry Pi 5 RP1 GPIO character devices (PCA9685 OE pin)
+KERNEL=="gpiochip*", GROUP="gpio", MODE="0660"
+
+# Sony DualShock 4 Bluetooth/USB controller
+SUBSYSTEM=="input", ATTRS{idVendor}=="054c", MODE="0660", GROUP="input"

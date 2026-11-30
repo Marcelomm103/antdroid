@@ -1,0 +1,34 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>antdroid_edge</name>
+  <version>0.2.0</version>
+  <description>
+    Edge survival layer for Antdroid on Raspberry Pi 5 (ROS 2 Jazzy):
+    PCA9685 batched I2C servo driver, ros2_control SystemInterface, MPU6050 IMU + Madgwick filter,
+    500 Hz autonomous balance reflex, and symbolic failsafe supervisor.
+  </description>
+
+  <maintainer email="marcelomm103@hotmail.com">Marcelo</maintainer>
+  <license>GPL-3.0-only</license>
+  <author email="pando855@gmail.com">Alexander Gil</author>
+  <author email="javieroman91@gmail.com">Javier Roman</author>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <depend>antdroid_interfaces</depend>
+  <depend>antdroid_locomotion</depend>
+  <depend>controller_interface</depend>
+  <depend>hardware_interface</depend>
+  <depend>pluginlib</depend>
+  <depend>rclcpp</depend>
+  <depend>rclcpp_lifecycle</depend>
+  <depend>realtime_tools</depend>
+  <depend>sensor_msgs</depend>
+
+  <test_depend>ament_cmake_gtest</test_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

@@ -1,0 +1,16 @@
+<library path="antdroid_edge">
+  <class name="antdroid_edge/AntdroidServoSystem"
+         type="antdroid_edge::AntdroidServoSystem"
+         base_class_type="hardware_interface::SystemInterface">
+    <description>
+      Antdroid 18-DOF PCA9685 batched I2C servo hardware interface for Raspberry Pi 5.
+    </description>
+  </class>
+  <class name="antdroid_edge/GaitController"
+         type="antdroid_edge::GaitController"
+         base_class_type="controller_interface::ControllerInterface">
+    <description>
+      Antdroid 500 Hz continuous gait, posture, IMU balance reflex, and failsafe controller.
+    </description>
+  </class>
+</library>
